@@ -38,6 +38,8 @@ body{font-family:"Outfit",system-ui,sans-serif;background:#e8e8e8;min-height:100
 .ic-adiil{background:#d1fae5;color:#10b981}
 .btn-adiil{background:#6ee7b7;color:#0f2920}
 .tint-event{background:#fffbeb}.ic-event{background:#fef3c7;color:#d97706}.btn-event{background:#f59e0b;color:#2b1a00}
+/* NOUVEAU : carte concours cinéma */
+.tint-cine{background:#f5f3ff}.ic-cine{background:#ede9fe;color:#7c3aed}.btn-cine{background:#8b5cf6;color:#fff}
 .footer{grid-column:1/-1;text-align:center;font-size:.7rem;color:#999;padding:4px 0 0;display:flex;align-items:center;justify-content:center;gap:10px}
 .footer-link{color:#999;background:none;border:none;font:inherit;cursor:pointer;transition:color .2s}
 .footer-link:hover{color:#666}
@@ -102,6 +104,19 @@ body{font-family:"Outfit",system-ui,sans-serif;background:#e8e8e8;min-height:100
   </div>
 
   <div class="grid">
+    <!-- NOUVEAU : carte concours cinéma -->
+    <a id="link-cine" class="card tint-cine col-2" href="https://secretpremieres.fr/film/jumanji-bienvenue-dans-notre-monde/" target="_blank" rel="noopener noreferrer">
+      <div class="card-head">
+        <div class="card-icon ic-cine"><i class="fa-solid fa-film"></i></div>
+        <div>
+          <div class="card-title">Concours places de cinéma</div>
+          <div class="card-sub">Jumanji : Bienvenue dans notre monde</div>
+        </div>
+      </div>
+      <div class="card-desc">Prêts pour l'ultime partie ? Avec Secret Premières, tentez de gagner l'une des 100 places gratuites pour aller voir Jumanji : Bienvenue dans notre monde, au cinéma le 23 décembre, dans toutes les salles !</div>
+      <span class="btn btn-cine"><i class="fa-solid fa-arrow-up-right-from-square"></i> Je joue</span>
+    </a>
+
     <a id="link-event" class="card tint-event col-2" href="https://forms.gle/uZqctdBsmvqqBqmD7" target="_blank" rel="noopener noreferrer">
       <div class="card-head">
         <div class="card-icon ic-event"><i class="fa-solid fa-clipboard-list"></i></div>
@@ -268,6 +283,8 @@ if (getConsent() === null) showConsent();
 function track(label) {
   gtag('event', 'clic_lien', { lien: label, transport_type: 'beacon' });
 }
+// NOUVEAU : suivi du clic sur la carte concours
+document.getElementById('link-cine').addEventListener('click', () => track('Concours Jumanji Secret Premieres'));
 document.getElementById('link-event').addEventListener('click', () => track('Enquete satisfaction Bingo Minecraft'));
 document.getElementById('link-adiil').addEventListener('click', () => track('Site ADIIL'));
 
